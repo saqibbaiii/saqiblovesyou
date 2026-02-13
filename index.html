@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our 1 Year Anniversary 💗</title>
+
+<!-- GSAP for animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<!-- tsParticles for floating hearts & butterflies -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.0/tsparticles.min.js"></script>
+
+<style>
+/* ===== GLOBAL ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{overflow:hidden;background:#ffc0cb;color:white;text-align:center;}
+.page{position:absolute;width:100%;height:100vh;display:none;justify-content:center;align-items:center;flex-direction:column;transition:1s;}
+.active{display:flex;}
+h1{margin:20px 0;}
+button{cursor:pointer;}
+
+/* ===== CHARACTER ===== */
+.character{width:250px;animation:float 3s ease-in-out infinite;}
+
+/* ===== FLOATING HEARTS ===== */
+.floating{position:absolute;animation:floatUp 10s linear infinite;opacity:0.8;}
+@keyframes floatUp{0%{transform:translateY(100vh);}100%{transform:translateY(-10vh);}}
+
+/* ===== TYPEWRITER ===== */
+.typewriter{width:80%;font-size:20px;border-right:3px solid white;white-space:nowrap;overflow:hidden;animation:typing 8s steps(100,end),blink .8s infinite;}
+@keyframes typing{from{width:0;}to{width:100%;}}
+@keyframes blink{50%{border-color:transparent;}}
+
+/* ===== BUTTONS ===== */
+.btn-img{width:160px;margin:10px;cursor:pointer;transition:.3s;}
+.btn-img:hover{transform:scale(1.1);}
+
+/* ===== GIFT GRID ===== */
+.gift-grid{display:grid;grid-template-columns:repeat(2,150px);gap:20px;margin-top:20px;}
+.gift{width:140px;cursor:pointer;transition:.3s;}
+.gift:hover{transform:scale(1.2) rotate(10deg);}
+
+/* ===== COUPON GRID ===== */
+.coupon-grid{display:grid;grid-template-columns:repeat(3,120px);gap:15px;overflow-y:auto;height:60vh;margin-top:15px;}
+.coupon{width:110px;cursor:pointer;transition:.3s;}
+.coupon:hover{transform:scale(1.1);}
+
+/* ===== MEMORY PHOTOS ===== */
+.memory-img{width:200px;border-radius:15px;box-shadow:0 0 20px pink;margin:10px;}
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE 1: Love Question / Anniversary Note ===== -->
+<div class="page active" id="page1" style="background:url('assets/images/bg1.jpg') no-repeat center center/cover;">
+  <img src="assets/images/character.png" class="character">
+  <h1>Happy 1 Year Anniversary, My Jaan 💗</h1>
+  <p class="typewriter">It all started with a simple hello… And today, 17 February, we complete 1 beautiful year together 💗</p>
+  <button class="btn-img" onclick="nextPage(2)">Open Our Love Story 💗</button>
+</div>
+
+<!-- ===== PAGE 2: Crying Page ===== -->
+<div class="page" id="page2" style="background:url('assets/images/bg2.jpg') no-repeat center center/cover;">
+  <img src="assets/gif/cry_bunny.gif" style="width:250px;">
+  <h1>Give me a chance please!</h1>
+  <button class="btn-img" onclick="nextPage(3)">Try Again 💗</button>
+</div>
+
+<!-- ===== PAGE 3: Find Hidden Item Game ===== -->
+<div class="page" id="page3" style="background:url('assets/images/tree.png') no-repeat center center/cover;position:relative;">
+  <img src="assets/images/hidden_item.png" class="hidden-item" style="position:absolute;top:60%;left:45%;width:80px;cursor:pointer;" onclick="alert('You found it! 💗');document.getElementById('popSound').play();">
+  <img src="assets/images/flower1.png" style="position:absolute;top:20%;left:10%;width:60px;">
+  <img src="assets/images/flower2.png" style="position:absolute;top:25%;left:80%;width:60px;">
+  <img src="assets/images/butterfly1.png" style="position:absolute;top:40%;left:15%;width:50px;">
+  <img src="assets/images/butterfly2.png" style="position:absolute;top:50%;left:70%;width:50px;">
+  <h1>Find The Item!</h1>
+</div>
+
+<!-- ===== PAGE 4: Gift Page ===== -->
+<div class="page" id="page4" style="background:url('assets/images/bg3.jpg') no-repeat center center/cover;">
+  <h1>I MADE THESE FOR YOU!</h1>
+  <div class="gift-grid">
+    <div class="gift" onclick="alert('Flowers 💗');document.getElementById('popSound').play();"><img src="assets/images/gift1.png"></div>
+    <div class="gift" onclick="alert('Camera 💗');document.getElementById('popSound').play();"><img src="assets/images/gift2.png"></div>
+    <div class="gift" onclick="alert('Letter 💗');document.getElementById('popSound').play();"><img src="assets/images/gift3.png"></div>
+    <div class="gift" onclick="alert('Music 💗');document.getElementById('popSound').play();"><img src="assets/images/gift4.png"></div>
+  </div>
+</div>
+
+<!-- ===== PAGE 5: Special Coupons ===== -->
+<div class="page" id="page5" style="background:url('assets/images/bg4.jpg') no-repeat center center/cover;">
+  <h1>Special Surprise</h1>
+  <div class="coupon-grid">
+    <img src="assets/images/coupon1.png" class="coupon">
+    <img src="assets/images/coupon2.png" class="coupon">
+    <img src="assets/images/coupon3.png" class="coupon">
+    <img src="assets/images/coupon4.png" class="coupon">
+    <img src="assets/images/coupon5.png" class="coupon">
+    <img src="assets/images/coupon6.png" class="coupon">
+    <img src="assets/images/coupon7.png" class="coupon">
+    <img src="assets/images/coupon8.png" class="coupon">
+    <img src="assets/images/coupon9.png" class="coupon">
+    <img src="assets/images/coupon10.png" class="coupon">
+    <img src="assets/images/coupon11.png" class="coupon">
+    <img src="assets/images/coupon12.png" class="coupon">
+  </div>
+</div>
+
+<!-- ===== PAGE 6: Memory Lane ===== -->
+<div class="page" id="page6" style="background:url('assets/images/bg5.jpg') no-repeat center center/cover;">
+  <h1>Trip Down Memory Lane</h1>
+  <div>
+    <img src="assets/images/pic1.jpg" class="memory-img">
+    <img src="assets/images/pic2.jpg" class="memory-img">
+    <img src="assets/images/pic3.jpg" class="memory-img">
+    <img src="assets/images/pic4.jpg" class="memory-img">
+    <img src="assets/images/pic5.jpg" class="memory-img">
+    <img src="assets/images/pic6.jpg" class="memory-img">
+  </div>
+</div>
+
+<!-- ===== PAGE 7: Words From Heart ===== -->
+<div class="page" id="page7" style="background:url('assets/images/bg6.jpg') no-repeat center center/cover;">
+  <h1>Words From My Heart 💗</h1>
+  <p class="typewriter">Jaan, you are my peace, my happiness, my safe place, my everything. Every moment with you became my favorite memory 💗. Happy 1 Year Anniversary!</p>
+</div>
+
+<!-- ===== PAGE 8: Guess Song ===== -->
+<div class="page" id="page8" style="background:#ffc0cb;">
+  <h1>Guess Our Song!</h1>
+  <img src="assets/images/qr_frame.png">
+  <audio controls src="assets/music/song.mp3"></audio>
+  <input type="text" id="guessInput" placeholder="Type your guess">
+  <button onclick="checkGuess()">Check</button>
+</div>
+
+<!-- ===== MUSIC & SOUND ===== -->
+<audio id="bgMusic" loop src="assets/music/song.mp3"></audio>
+<audio id="clickSound" src="assets/music/click.mp3"></audio>
+<audio id="heartSound" src="assets/music/heart.mp3"></audio>
+<audio id="popSound" src="assets/music/pop.mp3"></audio>
+<button id="playMusicBtn" style="position:fixed;bottom:20px;right:20px;padding:10px 20px;">Play Music 💗</button>
+
+<script>
+// ===== PAGE NAVIGATION =====
+const pages=document.querySelectorAll('.page');let current=0;
+function nextPage(n){pages[current].classList.remove('active');current=n-1;pages[current].classList.add('active');document.getElementById('clickSound').play();}
+
+// ===== MUSIC PLAY =====
+document.getElementById('playMusicBtn').addEventListener('click',()=>{document.getElementById('bgMusic').play();document.getElementById('playMusicBtn').style.display='none';});
+
+// ===== GUESS SONG =====
+function checkGuess(){const val=document.getElementById('guessInput').value.toLowerCase();if(val==='our song'){alert('Correct! 💗');} else {alert('Try Again 💗');}}
+
+// ===== FLOATING HEARTS =====
+function createHeart(){const heart=document.createElement('div');heart.classList.add('floating');heart.innerHTML='💗';heart.style.left=Math.random()*100+'vw';heart.style.fontSize=(Math.random()*20+15)+'px';document.body.appendChild(heart);setTimeout(()=>heart.remove(),10000);}
+setInterval(createHeart,300);
+
+// ===== GSAP ANIMATION EXAMPLE =====
+gsap.from(".character",{y:-100,opacity:0,duration:1.5});
+</script>
+
+</body>
+</html>
